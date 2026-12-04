@@ -61,6 +61,15 @@ class Booth(MallEntity):
         super().display_details()
         print(f"Booth Type: {self.booth_type}")
 #---------------------------------------------------
+def read_int(prompt):
+    """Ask until the user types a whole number."""
+    while True:
+        value = input(prompt).strip()
+        try:
+            return int(value)
+        except ValueError:
+            print("Please enter a whole number.")
+
 def add_record(entities):
     print("\nSelect entity type:")
     print("1. Store")
@@ -69,8 +78,14 @@ def add_record(entities):
     print("4. Parking Space")
     print("5. Food Court")
     print("6. Booth")
-    entity_type = int(input("Enter choice: "))
+    entity_type = read_int("Enter choice: ")
+    if entity_type not in range(1, 7):
+        print("Invalid entity type.")
+        return
     entity_id = input("Enter Entity ID: ")
+    if any(entity.entity_id == entity_id for entity in entities):
+        print("An entity with this ID already exists.")
+        return
     name = input("Enter Entity Name: ")
 
     if entity_type == 1:
@@ -80,7 +95,7 @@ def add_record(entities):
         cuisine = input("Enter Cuisine: ")
         entities.append(Restaurant(entity_id, name, cuisine))
     elif entity_type == 3:
-        num_rooms = int(input("Enter Number of Rooms: "))
+        num_rooms = read_int("Enter Number of Rooms: ")
         entities.append(Cinema(entity_id, name, num_rooms))
     elif entity_type == 4:
         location = input("Enter Location: ")
@@ -121,7 +136,7 @@ def update_record(entities):
                 cuisine = input("Enter new Cuisine: ")
                 entity.cuisine = cuisine
             elif isinstance(entity, Cinema):
-                num_rooms = int(input("Enter new Number of Rooms: "))
+                num_rooms = read_int("Enter new Number of Rooms: ")
                 entity.num_rooms = num_rooms
             elif isinstance(entity, ParkingSpace):
                 location = input("Enter new Location: ")
